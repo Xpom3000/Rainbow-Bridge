@@ -1,0 +1,15 @@
+* text=auto eol=crlf
+
+*.html text eol=crlf
+*.css text eol=crlf
+*.js text eol=crlf
+*.cjs text eol=crlf
+*.md text eol=lf
+
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.docx binary
