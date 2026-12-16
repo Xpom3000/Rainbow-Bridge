@@ -212,29 +212,14 @@
            ============================================================ */
       .hero {
         position: relative;
-        min-height: 100vh;
-        min-height: 100svh;
-        display: grid;
-        align-items: start;
-        justify-items: center;
-        padding: clamp(132px, 17vh, 180px) 20px 100px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: max(800px, 85vw);
+        padding: 0 0 140px;
         overflow: hidden;
         isolation: isolate;
         background: var(--sky) url("../A_beautiful,_soft_waterco.jpg") 46% 42% / cover no-repeat;
-      }
-
-      .hero__bg {
-        display: none;
-      }
-      .hero__bg::before {
-        display: none;
-      }
-      .hero__bg::after {
-        display: none;
-      }
-      .hero__cloud,
-      .hero__art {
-        display: none;
       }
 
       .hero__top {
@@ -242,6 +227,11 @@
         inset: auto;
         width: 100%;
         z-index: 10;
+      }
+      .hero__bg,
+      .hero__cloud,
+      .hero__art {
+        display: none;
       }
 
       .notice {
@@ -269,11 +259,14 @@
         padding: 18px 0;
         flex-wrap: wrap;
       }
+      .brand,
+      .nav__right {
+        flex: none;
+      }
       .brand {
         display: flex;
         align-items: center;
         gap: 10px;
-        flex-shrink: 0;
       }
       .brand__mark {
         width: 40px;
@@ -283,18 +276,20 @@
         place-items: center;
         background: var(--btn-gradient);
         box-shadow: 0 6px 16px rgba(244, 194, 194, 0.35);
-        flex-shrink: 0;
       }
       .brand__mark svg {
         width: 24px;
         height: 24px;
         color: var(--text);
       }
+      .brand__name,
+      .nav__links {
+        white-space: nowrap;
+      }
       .brand__name {
         font-family: var(--font-heading);
         font-size: 1.22rem;
         line-height: 1.1;
-        white-space: nowrap;
       }
       .brand__name small {
         display: block;
@@ -304,7 +299,6 @@
         text-transform: uppercase;
         color: var(--muted);
       }
-
       .nav__links {
         display: flex;
         align-items: center;
@@ -318,7 +312,11 @@
       .nav__links a:hover {
         color: #8f6270;
       }
-      .nav__right,
+      .nav__right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
       .nav__auth {
         display: flex;
         align-items: center;
@@ -334,27 +332,23 @@
         border: 1px solid rgba(216, 195, 229, 0.7);
         font-size: 1rem;
         font-weight: 600;
-        transition:
-          background-color 0.3s ease,
-          transform 0.3s ease;
-      }
-      .nav__phone:hover {
-        background: #fff;
-        transform: translateY(-2px);
       }
       .nav__phone svg {
         width: 17px;
         height: 17px;
       }
+      .nav-cta__short {
+        display: none;
+      }
 
       .hero__content {
         position: relative;
         z-index: 5;
+        flex: none;
         width: min(100%, 1000px);
         max-width: 1000px;
-        flex: none;
-        text-align: center;
         padding: clamp(20px, 3vw, 48px) 24px 24px;
+        text-align: center;
       }
       .js .hero__content.reveal {
         transform: none;
@@ -370,6 +364,7 @@
       }
       .hero__actions {
         position: absolute;
+        z-index: 6;
         bottom: clamp(32px, 4vw, 64px);
         left: 50%;
         transform: translateX(-50%);
@@ -381,8 +376,15 @@
       }
       .hero__actions .btn {
         width: 100%;
+        padding: 16px 36px;
+        font-size: 1.03rem;
       }
 
+      @media (max-width: 1100px) {
+        .nav__phone {
+          display: none;
+        }
+      }
       @media (min-width: 769px) and (max-width: 1200px) {
         .hero .nav__links {
           order: 3;
@@ -392,15 +394,88 @@
           white-space: normal;
         }
       }
-
       @media (max-width: 768px) {
         .hero {
           min-height: 860px;
           padding: 0 0 130px;
-          background-position: 46% 42%;
         }
         .hero__content {
           padding: 20px 20px 24px;
+        }
+        .notice {
+          font-size: 1rem;
+          padding: 9px 14px;
+        }
+        .nav {
+          padding: 12px 0;
+        }
+        .brand__name {
+          font-size: 1.05rem;
+        }
+      }
+      @media (max-width: 520px) {
+        .brand {
+          gap: 8px;
+        }
+        .brand__mark {
+          width: 36px;
+          height: 36px;
+          border-radius: 12px;
+        }
+        .brand__name {
+          font-size: 1rem;
+        }
+        .brand__name small {
+          display: none;
+        }
+        .nav__auth {
+          gap: 6px;
+        }
+        .nav__auth .btn--sm {
+          padding: 9px 13px;
+          font-size: 1rem;
+        }
+        .nav-cta__full {
+          display: none;
+        }
+        .nav-cta__short {
+          display: inline;
+        }
+        .hero__actions .btn {
+          width: 100%;
+          padding: 15px 26px;
+        }
+      }
+      @media (max-width: 420px) {
+        .nav {
+          gap: 10px;
+        }
+        .brand {
+          gap: 6px;
+        }
+        .brand__mark {
+          width: 32px;
+          height: 32px;
+          border-radius: 11px;
+        }
+        .brand__mark svg {
+          width: 20px;
+          height: 20px;
+        }
+        .brand__name {
+          font-size: 1rem;
+        }
+        .nav__auth {
+          gap: 4px;
+        }
+        .nav__auth .btn--sm {
+          min-height: 40px;
+          padding: 8px 10px;
+          font-size: 1rem;
+        }
+        .hero__actions .btn {
+          padding: 14px 20px;
+          font-size: 1rem;
         }
       }
 
@@ -1122,9 +1197,6 @@
           min-height: 280px;
           order: -1;
         }
-        .nav__links {
-          display: none;
-        }
       }
 
       @media (max-width: 768px) {
@@ -1132,7 +1204,7 @@
           padding-bottom: 82px;
         }
         .hero {
-          padding: 150px 18px 90px;
+          padding: 0 0 130px;
         }
         .hero__bg::before,
         .hero__bg::after {
@@ -1254,45 +1326,5 @@
       @media (max-width: 900px) {
         .nav__links {
           display: none;
-        }
-      }
-
-      @media (max-width: 768px) {
-        .nav {
-          width: min(1160px, 100% - 28px);
-          gap: 8px;
-          padding: 10px 0;
-        }
-        .brand {
-          gap: 7px;
-        }
-        .brand__mark {
-          width: 36px;
-          height: 36px;
-        }
-        .brand__name {
-          font-size: 1rem;
-        }
-        .brand__name small {
-          font-size: 0.68rem;
-        }
-        .nav__right {
-          gap: 6px;
-        }
-        .nav__auth {
-          gap: 6px;
-        }
-        .nav__phone span,
-        .nav-cta__full {
-          display: none;
-        }
-        .nav-cta__short {
-          display: inline;
-        }
-        .nav__phone {
-          padding: 9px 10px;
-        }
-        .nav__auth .btn--sm {
-          padding-inline: 10px;
         }
       }
