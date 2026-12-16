@@ -211,195 +211,77 @@
            3. БЛОК 1 — HERO
            ============================================================ */
       .hero {
-        position: relative;
-        min-height: 100vh;
-        min-height: 100svh;
-        display: grid;
-        align-items: start;
-        justify-items: center;
-        padding: clamp(132px, 17vh, 180px) 20px 100px;
-        overflow: hidden;
-        isolation: isolate;
-      }
-
-      .hero__bg {
-        position: absolute;
-        inset: 0;
-        z-index: -3;
-        overflow: hidden;
-        background: linear-gradient(
-          to bottom,
-          rgba(232, 244, 248, 0.55),
-          rgba(253, 251, 247, 0.35)
-        );
-      }
-      /* Мягкое «размытое» продолжение акварели по краям */
-      .hero__bg::before {
-        content: "";
-        position: absolute;
-        inset: -4%;
-        background: url("../A_beautiful,_soft_waterco.jpg") center 38% / cover
-          no-repeat;
-        filter: blur(46px) saturate(0.8) brightness(1.08);
-        opacity: 0.85;
-      }
-      /* Сама иллюстрация — на всю ширину окна, поднята так, чтобы была видна радуга */
-      .hero__bg::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: url("../A_beautiful,_soft_waterco.jpg") center 62% / cover
-          no-repeat;
-      }
-
-      /* Лёгкие «дымчатые» облака для параллакса */
-      .hero__cloud {
-        position: absolute;
-        z-index: -2;
-        pointer-events: none;
-        border-radius: 50%;
-        filter: blur(26px);
-        opacity: 0.5;
-        background: radial-gradient(
-          circle at 35% 40%,
-          rgba(255, 255, 255, 0.95),
-          rgba(255, 255, 255, 0) 70%
-        );
-      }
-      .hero__cloud--1 {
-        width: 340px;
-        height: 170px;
-        top: 16%;
-        left: -6%;
-      }
-      .hero__cloud--2 {
-        width: 420px;
-        height: 190px;
-        top: 30%;
-        right: -8%;
-      }
-      .hero__cloud--3 {
-        width: 300px;
-        height: 150px;
-        bottom: 18%;
-        left: 12%;
-        opacity: 0.35;
-      }
-
-      .hero__top {
-        position: absolute;
-        inset: 0 0 auto 0;
-        z-index: 10;
-      }
-
-      .notice {
-        background: rgba(255, 255, 255, 0.72);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        text-align: center;
-        padding: 10px 20px;
-        font-size: 1rem;
-        font-weight: 500;
-        color: var(--muted);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.55);
-      }
-      .notice span {
-        color: #8f6270;
-      }
-
-      .nav {
-        width: min(1160px, 100% - 40px);
-        margin-inline: auto;
+        min-height: max(800px, 85vw);
         display: flex;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        padding: 18px 0;
+        padding: 0 0 140px;
+        background: var(--sky) url("../A_beautiful,_soft_waterco.jpg") 46% 42% / cover no-repeat;
       }
-      .brand {
+      .hero__top {
+        position: relative;
+        inset: auto;
+        width: 100%;
+      }
+      .hero__bg,
+      .hero__cloud,
+      .hero__art {
+        display: none;
+      }
+      .hero .nav {
+        flex-wrap: wrap;
+      }
+      .nav__right,
+      .nav__auth {
         display: flex;
         align-items: center;
         gap: 10px;
       }
-      .brand__mark {
-        width: 40px;
-        height: 40px;
-        border-radius: 14px;
-        display: grid;
-        place-items: center;
-        background: var(--btn-gradient);
-        box-shadow: 0 6px 16px rgba(244, 194, 194, 0.35);
-      }
-      .brand__mark svg {
-        width: 24px;
-        height: 24px;
-        color: var(--text);
-      }
-      .brand__name {
-        font-family: var(--font-heading);
-        font-size: 1.22rem;
-        line-height: 1.1;
-      }
-      .brand__name small {
-        display: block;
-        font-family: var(--font-body);
-        font-size: 1rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-
-      .nav__links {
-        display: flex;
-        align-items: center;
-        gap: clamp(14px, 2.4vw, 32px);
-        font-size: 1rem;
-        font-weight: 500;
-      }
-      .nav__links a {
-        transition: color 0.25s ease;
-      }
-      .nav__links a:hover {
-        color: #8f6270;
-      }
-      .nav__phone {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 18px;
-        border-radius: 24px;
-        background: rgba(255, 255, 255, 0.7);
-        border: 1px solid rgba(216, 195, 229, 0.7);
-        font-size: 1rem;
-        font-weight: 600;
-        transition:
-          background-color 0.3s ease,
-          transform 0.3s ease;
-      }
-      .nav__phone:hover {
-        background: #fff;
-        transform: translateY(-2px);
-      }
-      .nav__phone svg {
-        width: 17px;
-        height: 17px;
-      }
-
       .hero__content {
-        position: relative;
-        z-index: 5;
-        max-width: 900px;
-        text-align: center;
-        padding: 0 20px;
+        width: min(100%, 1000px);
+        max-width: 1000px;
+        flex: none;
+        padding: clamp(20px, 3vw, 48px) 24px 24px;
+      }
+      .js .hero__content.reveal {
+        transform: none;
       }
       .hero__content h1 {
-        font-size: clamp(2.15rem, 5vw, 3.7rem);
-        margin: 0;
-        text-shadow: 0 2px 22px rgba(255, 255, 255, 0.9);
+        font-size: clamp(1.7rem, 3.8vw, 3.7rem);
+        text-shadow: 0 2px 18px rgba(255, 255, 255, 0.55);
       }
-      .hero__content h1 em {
-        color: #8f6270;
-        font-style: italic;
+      .hero__actions {
+        position: absolute;
+        bottom: clamp(32px, 4vw, 64px);
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(calc(100% - 40px), 420px);
+        margin: 0;
+        padding: 0;
+      }
+      .hero__actions .btn {
+        width: 100%;
+      }
+
+      @media (min-width: 769px) and (max-width: 1200px) {
+        .hero .nav__links {
+          order: 3;
+          width: 100%;
+          justify-content: center;
+          flex-wrap: wrap;
+          white-space: normal;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          min-height: 860px;
+          padding: 0 0 130px;
+          background-position: 46% 42%;
+        }
+        .hero__content {
+          padding: 20px 20px 24px;
+        }
       }
 
       /* ============================================================
