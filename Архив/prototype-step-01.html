@@ -1,0 +1,3834 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Помощь в организации достойных проводов питомца. Бережно, с любовью и заботой."
+    />
+    <meta name="theme-color" content="#FDFBF7" />
+    <title>Радужный мост — прототип сервиса</title>
+
+    <!-- Шрифты: антиква для заголовков, гротеск для текста -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ============================================================
+           1. ПАЛИТРА И ПЕРЕМЕННЫЕ
+           ============================================================ */
+      :root {
+        /* Фон */
+        --ivory: #fdfbf7;
+        --sky: #e8f4f8;
+
+        /* Акценты */
+        --pink: #f4c2c2;
+        --mint: #b5ead7;
+        --lavender: #d8c3e5;
+
+        /* Текст */
+        --text: #4a4a4a;
+        --muted: #6a6a6a;
+
+        /* Кнопки и тени */
+        --btn-gradient: linear-gradient(
+          120deg,
+          #f8dede 0%,
+          #eadcf2 34%,
+          #e0eff5 66%,
+          #dcf1e8 100%
+        );
+        --shadow: 0 12px 32px rgba(216, 195, 229, 0.28);
+        --shadow-hover: 0 20px 44px rgba(216, 195, 229, 0.42);
+
+        /* Шрифты */
+        --font-heading: "Playfair Display", "PT Serif", Georgia, serif;
+        --font-body:
+          "Inter", "Montserrat", "Roboto", system-ui, -apple-system, sans-serif;
+
+        --radius: 24px;
+      }
+
+      /* ============================================================
+           2. БАЗОВЫЕ СТИЛИ И ДОСТУПНОСТЬ
+           ============================================================ */
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 24px;
+      }
+
+      body {
+        font-family: var(--font-body);
+        font-size: 16px; /* не меньше 16px */
+        line-height: 1.7;
+        color: var(--text);
+        background: var(--ivory);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-heading);
+        font-weight: 500;
+        line-height: 1.22;
+        color: var(--text);
+      }
+
+      p {
+        color: var(--muted);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--lavender);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 8px;
+        background: #fff;
+        padding: 12px 18px;
+        border-radius: 12px;
+        z-index: 200;
+        box-shadow: var(--shadow);
+      }
+      .skip-link:focus {
+        left: 12px;
+      }
+
+      .container {
+        width: min(1160px, 100% - 40px);
+        margin-inline: auto;
+      }
+
+      .section {
+        padding: clamp(72px, 9vw, 120px) 0;
+      }
+
+      .section-heading {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto clamp(40px, 6vw, 64px);
+      }
+      .section-heading h2 {
+        font-size: clamp(2rem, 4vw, 2.9rem);
+        margin-bottom: 16px;
+      }
+      .section-heading p {
+        font-size: 1.05rem;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.78rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+
+      /* Кнопки */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 54px;
+        padding: 14px 30px;
+        border-radius: 30px; /* 20px+ */
+        font-weight: 600;
+        font-size: 1rem;
+        border: 1.5px solid transparent;
+        cursor: pointer;
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease,
+          background-color 0.35s ease;
+        text-align: center;
+      }
+      .btn svg {
+        width: 20px;
+        height: 20px;
+        flex: none;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+      }
+      .btn:active {
+        transform: translateY(-1px);
+      }
+
+      .btn--primary {
+        background: var(--btn-gradient);
+        background-size: 180% 180%;
+        color: var(--text);
+        box-shadow: 0 8px 24px rgba(244, 194, 194, 0.45);
+      }
+      .btn--primary:hover {
+        background-position: 100% 50%;
+        box-shadow: 0 12px 30px rgba(216, 195, 229, 0.5);
+      }
+
+      .btn--secondary {
+        background: rgba(255, 255, 255, 0.55);
+        border-color: rgba(216, 195, 229, 0.8);
+        color: var(--text);
+      }
+      .btn--secondary:hover {
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: var(--shadow);
+      }
+
+      /* Появление при скролле (только если включён JS) */
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      .js .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition:
+          opacity 0.85s ease,
+          transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1);
+        transition-delay: var(--delay, 0s);
+      }
+
+      /* ============================================================
+           3. БЛОК 1 — HERO
+           ============================================================ */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        align-items: start;
+        justify-items: center;
+        padding: clamp(132px, 17vh, 180px) 20px 100px;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .hero__bg {
+        position: absolute;
+        inset: 0;
+        z-index: -3;
+        overflow: hidden;
+        background: linear-gradient(
+          to bottom,
+          rgba(232, 244, 248, 0.55),
+          rgba(253, 251, 247, 0.35)
+        );
+      }
+      /* Мягкое «размытое» продолжение акварели по краям */
+      .hero__bg::before {
+        content: "";
+        position: absolute;
+        inset: -4%;
+        background: url("A_beautiful,_soft_waterco.jpg") center 38% / cover
+          no-repeat;
+        filter: blur(46px) saturate(0.8) brightness(1.08);
+        opacity: 0.85;
+      }
+      /* Сама иллюстрация — на всю ширину окна, поднята так, чтобы была видна радуга */
+      .hero__bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("A_beautiful,_soft_waterco.jpg") center 62% / cover
+          no-repeat;
+      }
+
+      /* Лёгкие «дымчатые» облака для параллакса */
+      .hero__cloud {
+        position: absolute;
+        z-index: -2;
+        pointer-events: none;
+        border-radius: 50%;
+        filter: blur(26px);
+        opacity: 0.5;
+        background: radial-gradient(
+          circle at 35% 40%,
+          rgba(255, 255, 255, 0.95),
+          rgba(255, 255, 255, 0) 70%
+        );
+      }
+      .hero__cloud--1 {
+        width: 340px;
+        height: 170px;
+        top: 16%;
+        left: -6%;
+      }
+      .hero__cloud--2 {
+        width: 420px;
+        height: 190px;
+        top: 30%;
+        right: -8%;
+      }
+      .hero__cloud--3 {
+        width: 300px;
+        height: 150px;
+        bottom: 18%;
+        left: 12%;
+        opacity: 0.35;
+      }
+
+      .hero__top {
+        position: absolute;
+        inset: 0 0 auto 0;
+        z-index: 10;
+      }
+
+      .notice {
+        background: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        text-align: center;
+        padding: 10px 20px;
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: var(--muted);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+      }
+      .notice span {
+        color: #8f6270;
+      }
+
+      .nav {
+        width: min(1160px, 100% - 40px);
+        margin-inline: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 18px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand__mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: var(--btn-gradient);
+        box-shadow: 0 6px 16px rgba(244, 194, 194, 0.35);
+      }
+      .brand__mark svg {
+        width: 24px;
+        height: 24px;
+        color: var(--text);
+      }
+      .brand__name {
+        font-family: var(--font-heading);
+        font-size: 1.22rem;
+        line-height: 1.1;
+      }
+      .brand__name small {
+        display: block;
+        font-family: var(--font-body);
+        font-size: 0.66rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .nav__links {
+        display: flex;
+        align-items: center;
+        gap: clamp(14px, 2.4vw, 32px);
+        font-size: 0.93rem;
+        font-weight: 500;
+      }
+      .nav__links a {
+        transition: color 0.25s ease;
+      }
+      .nav__links a:hover {
+        color: #8f6270;
+      }
+      .nav__phone {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(216, 195, 229, 0.7);
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition:
+          background-color 0.3s ease,
+          transform 0.3s ease;
+      }
+      .nav__phone:hover {
+        background: #fff;
+        transform: translateY(-2px);
+      }
+      .nav__phone svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .hero__content {
+        position: relative;
+        z-index: 5;
+        max-width: 900px;
+        text-align: center;
+        padding: 0 20px;
+      }
+      .hero__content h1 {
+        font-size: clamp(2.15rem, 5vw, 3.7rem);
+        margin: 0;
+        text-shadow: 0 2px 22px rgba(255, 255, 255, 0.9);
+      }
+      .hero__content h1 em {
+        color: #8f6270;
+        font-style: italic;
+      }
+
+      /* ============================================================
+           4. БЛОК 2 — ФИЛОСОФИЯ
+           ============================================================ */
+      .philosophy {
+        background: var(--ivory);
+      }
+      .philosophy__grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: clamp(32px, 6vw, 80px);
+        align-items: center;
+      }
+      .philosophy__text h2 {
+        font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+        margin-bottom: 22px;
+      }
+      .philosophy__text p {
+        font-size: 1.08rem;
+        margin-bottom: 18px;
+      }
+      .philosophy__text strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .signature {
+        margin-top: 28px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-family: var(--font-heading);
+        font-style: italic;
+        font-size: 1.15rem;
+      }
+      .signature::before {
+        content: "";
+        width: 46px;
+        height: 1px;
+        background: var(--lavender);
+      }
+
+      .paw-art {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 360px;
+        border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
+        background: radial-gradient(
+          circle at 40% 35%,
+          rgba(244, 194, 194, 0.32),
+          rgba(232, 244, 248, 0.35) 60%,
+          rgba(253, 251, 247, 0) 75%
+        );
+      }
+      .paw-art::before,
+      .paw-art::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(28px);
+        opacity: 0.55;
+      }
+      .paw-art::before {
+        width: 56%;
+        height: 56%;
+        background: rgba(216, 195, 229, 0.4);
+        top: 4%;
+        right: 2%;
+      }
+      .paw-art::after {
+        width: 48%;
+        height: 48%;
+        background: rgba(181, 234, 215, 0.4);
+        bottom: 4%;
+        left: 2%;
+      }
+      .paw-art svg {
+        position: relative;
+        width: min(260px, 62%);
+        color: #e3a9af;
+        animation: float 7s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-2deg);
+        }
+        50% {
+          transform: translateY(-14px) rotate(2deg);
+        }
+      }
+
+      /* ============================================================
+           5. БЛОК 3 — УСЛУГИ
+           ============================================================ */
+      .services {
+        background: linear-gradient(180deg, var(--ivory) 0%, var(--sky) 100%);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+        gap: 26px;
+      }
+
+      .service-card {
+        --accent: var(--pink);
+        position: relative;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: var(--radius);
+        padding: 36px 30px 32px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.45s ease,
+          box-shadow 0.45s ease;
+      }
+      .service-card:hover {
+        transform: translateY(-9px);
+        box-shadow: var(--shadow-hover);
+      }
+      .service-card:nth-child(2),
+      .service-card:nth-child(5) {
+        --accent: #9d8bc0;
+      }
+      .service-card:nth-child(3),
+      .service-card:nth-child(6) {
+        --accent: #78bfa3;
+      }
+
+      .service-card__icon {
+        width: 88px;
+        height: 88px;
+        margin: 0 auto 22px;
+        display: grid;
+        place-items: center;
+        border-radius: 28px;
+        background: color-mix(in srgb, var(--accent) 28%, white);
+        color: var(--accent);
+      }
+      .service-card__icon svg {
+        width: 48px;
+        height: 48px;
+      }
+      .service-card h3 {
+        font-size: 1.28rem;
+        margin-bottom: 12px;
+      }
+      .service-card p {
+        font-size: 0.97rem;
+      }
+
+      /* Акварельное «проявление» и рисование иконок */
+      .icon-svg path,
+      .icon-svg circle,
+      .icon-svg ellipse,
+      .icon-svg rect,
+      .icon-svg line {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        transition: stroke-dashoffset 1.5s ease;
+      }
+      .js .is-visible .icon-svg path,
+      .js .is-visible .icon-svg circle,
+      .js .is-visible .icon-svg ellipse,
+      .js .is-visible .icon-svg rect,
+      .js .is-visible .icon-svg line {
+        stroke-dashoffset: 0;
+      }
+      .js .service-card:nth-child(2) .icon-svg * {
+        transition-delay: 0.12s;
+      }
+      .js .service-card:nth-child(3) .icon-svg * {
+        transition-delay: 0.24s;
+      }
+      .js .service-card:nth-child(4) .icon-svg * {
+        transition-delay: 0.1s;
+      }
+      .js .service-card:nth-child(5) .icon-svg * {
+        transition-delay: 0.2s;
+      }
+      .js .service-card:nth-child(6) .icon-svg * {
+        transition-delay: 0.3s;
+      }
+      .no-js .icon-svg * {
+        stroke-dashoffset: 0 !important;
+      }
+
+      /* ============================================================
+           6. БЛОК 4 — КАК МЫ РАБОТАЕМ
+           ============================================================ */
+      .process {
+        background: var(--ivory);
+      }
+      .timeline {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        top: 43px;
+        left: 8%;
+        right: 8%;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--pink),
+          var(--lavender),
+          var(--mint)
+        );
+        opacity: 0.55;
+      }
+      .step {
+        position: relative;
+        text-align: center;
+        padding-top: 0;
+      }
+      .step__icon {
+        position: relative;
+        z-index: 2;
+        width: 86px;
+        height: 86px;
+        margin: 0 auto 24px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--ivory);
+        border: 2px solid var(--pink);
+        color: #c98f98;
+        box-shadow: 0 8px 22px rgba(244, 194, 194, 0.35);
+      }
+      .step:nth-child(2) .step__icon {
+        border-color: var(--lavender);
+        color: #9d8bc0;
+        box-shadow: 0 8px 22px rgba(216, 195, 229, 0.35);
+      }
+      .step:nth-child(3) .step__icon {
+        border-color: var(--mint);
+        color: #78bfa3;
+        box-shadow: 0 8px 22px rgba(181, 234, 215, 0.4);
+      }
+      .step:nth-child(4) .step__icon {
+        border-color: var(--pink);
+        color: #c98f98;
+      }
+      .step__icon svg {
+        width: 38px;
+        height: 38px;
+      }
+      .step__num {
+        position: absolute;
+        z-index: 3;
+        top: -6px;
+        right: -4px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--btn-gradient);
+        font-size: 0.8rem;
+        font-weight: 600;
+        box-shadow: 0 3px 10px rgba(216, 195, 229, 0.4);
+      }
+      .step h3 {
+        font-size: 1.15rem;
+        margin-bottom: 10px;
+      }
+      .step p {
+        font-size: 0.95rem;
+        padding-inline: 6px;
+      }
+
+      /* ============================================================
+           7. БЛОК 5 — БЛОГ
+           ============================================================ */
+      .blog {
+        background: var(--sky);
+      }
+      .journal {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 26px;
+      }
+      .post {
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.45s ease,
+          box-shadow 0.45s ease;
+        display: flex;
+        flex-direction: column;
+      }
+      .post:hover {
+        transform: translateY(-7px);
+        box-shadow: var(--shadow-hover);
+      }
+      .post__cover {
+        position: relative;
+        height: 180px;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      .post__cover::before,
+      .post__cover::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(22px);
+      }
+      .post__cover::before {
+        width: 65%;
+        height: 75%;
+        top: -22%;
+        left: -10%;
+        background: rgba(255, 255, 255, 0.6);
+      }
+      .post__cover::after {
+        width: 60%;
+        height: 70%;
+        right: -14%;
+        bottom: -25%;
+        background: rgba(255, 255, 255, 0.45);
+      }
+      .post:nth-child(1) .post__cover {
+        background: radial-gradient(
+          circle at 25% 30%,
+          #f9dede,
+          #f4c2c2 45%,
+          #e8d6ec 100%
+        );
+      }
+      .post:nth-child(2) .post__cover {
+        background: radial-gradient(
+          circle at 30% 30%,
+          #e4f3ec,
+          #b5ead7 45%,
+          #e8f4f8 100%
+        );
+      }
+      .post:nth-child(3) .post__cover {
+        background: radial-gradient(
+          circle at 30% 25%,
+          #fbe9e4,
+          #f4d9c6 45%,
+          #e2d4f0 100%
+        );
+      }
+      .post:nth-child(4) .post__cover {
+        background: radial-gradient(
+          circle at 25% 30%,
+          #e6f0f7,
+          #d8c3e5 50%,
+          #e8f4f8 100%
+        );
+      }
+      .post__cover svg {
+        position: relative;
+        width: 96px;
+        height: 96px;
+        color: rgba(255, 255, 255, 0.85);
+        opacity: 0.9;
+      }
+      .post__body {
+        padding: 26px 26px 30px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .tag {
+        align-self: flex-start;
+        font-size: 0.73rem;
+        font-weight: 600;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        padding: 5px 13px;
+        border-radius: 20px;
+        background: rgba(244, 194, 194, 0.28);
+        color: #7a4e58;
+        margin-bottom: 14px;
+      }
+      .post:nth-child(2) .tag {
+        background: rgba(181, 234, 215, 0.35);
+        color: #366a57;
+      }
+      .post:nth-child(3) .tag {
+        background: rgba(216, 195, 229, 0.35);
+        color: #5f4b75;
+      }
+      .post:nth-child(4) .tag {
+        background: rgba(232, 244, 248, 0.7);
+        color: #436172;
+      }
+      .post h3 {
+        font-size: 1.22rem;
+        margin-bottom: 10px;
+      }
+      .post p {
+        font-size: 0.94rem;
+        margin-bottom: 22px;
+      }
+      .read-more {
+        margin-top: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #7a4e58;
+        transition:
+          gap 0.3s ease,
+          color 0.3s ease;
+      }
+      .read-more:hover {
+        gap: 14px;
+        color: var(--text);
+      }
+      .read-more svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* ============================================================
+           8. БЛОК 6 — МЕМОРИАЛЬНЫЕ ТОВАРЫ
+           ============================================================ */
+      .memorial {
+        background: var(--ivory);
+      }
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 26px;
+      }
+      .product {
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: #fff;
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.45s ease,
+          box-shadow 0.45s ease;
+      }
+      .product:hover {
+        transform: translateY(-7px);
+        box-shadow: var(--shadow-hover);
+      }
+      .product__visual {
+        height: 230px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(145deg, #fdfbf7, #f4efea);
+      }
+      .product:nth-child(2) .product__visual {
+        background: linear-gradient(145deg, #fdfbf7, #eaf4f0);
+      }
+      .product:nth-child(3) .product__visual {
+        background: linear-gradient(145deg, #fdfbf7, #f0eaf4);
+      }
+      .product__visual svg {
+        width: 130px;
+        height: 130px;
+        color: #c9a7ad;
+      }
+      .product:nth-child(2) .product__visual svg {
+        color: #9cbfb0;
+      }
+      .product:nth-child(3) .product__visual svg {
+        color: #af9bc4;
+      }
+      .product__body {
+        padding: 24px 26px 28px;
+      }
+      .product__body h3 {
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+      }
+      .product__body p {
+        font-size: 0.94rem;
+      }
+
+      /* ============================================================
+           9. БЛОК 7 — КОНТАКТЫ И ПОДВАЛ
+           ============================================================ */
+      .contact {
+        background: linear-gradient(
+          160deg,
+          var(--sky) 0%,
+          #f6eff2 55%,
+          var(--ivory) 100%
+        );
+      }
+      .contact__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(36px, 6vw, 80px);
+        align-items: center;
+      }
+      .contact__info h2 {
+        font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+        margin-bottom: 18px;
+      }
+      .contact__info > p {
+        font-size: 1.05rem;
+        margin-bottom: 28px;
+        max-width: 480px;
+      }
+      .phone-big {
+        display: inline-block;
+        font-family: var(--font-heading);
+        font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+        color: var(--text);
+        margin-bottom: 30px;
+        transition: color 0.3s ease;
+      }
+      .phone-big:hover {
+        color: #8f6270;
+      }
+
+      .messengers {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 30px;
+      }
+      .messenger {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px 20px;
+        border-radius: 24px;
+        font-weight: 600;
+        font-size: 0.93rem;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .messenger:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+      }
+      .messenger svg {
+        width: 19px;
+        height: 19px;
+      }
+      .messenger--tg {
+        background: rgba(181, 234, 215, 0.55);
+      }
+      .messenger--wa {
+        background: rgba(216, 195, 229, 0.45);
+      }
+
+      .socials {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      .socials span {
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin-right: 4px;
+      }
+      .social {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(216, 195, 229, 0.6);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--muted);
+        transition:
+          transform 0.3s ease,
+          background-color 0.3s ease;
+      }
+      .social:hover {
+        transform: translateY(-3px);
+        background: #fff;
+      }
+      .social svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* Простая форма */
+      .form-card {
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-radius: 32px;
+        padding: clamp(28px, 4vw, 44px);
+        box-shadow: var(--shadow);
+      }
+      .form-card h3 {
+        font-size: 1.55rem;
+        margin-bottom: 8px;
+      }
+      .form-card > p {
+        font-size: 0.95rem;
+        margin-bottom: 24px;
+      }
+      .field {
+        margin-bottom: 18px;
+      }
+      .field label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--text);
+      }
+      .field input,
+      .field textarea {
+        width: 100%;
+        padding: 14px 18px;
+        border-radius: 16px;
+        border: 1.5px solid rgba(216, 195, 229, 0.6);
+        background: rgba(253, 251, 247, 0.85);
+        font-size: 1rem;
+        outline: none;
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .field textarea {
+        resize: vertical;
+        min-height: 96px;
+      }
+      .field input:focus,
+      .field textarea:focus {
+        border-color: var(--lavender);
+        box-shadow: 0 0 0 4px rgba(216, 195, 229, 0.22);
+      }
+      .form-card .btn {
+        width: 100%;
+        margin-top: 6px;
+      }
+      .form__note {
+        margin-top: 16px;
+        padding: 14px 18px;
+        border-radius: 16px;
+        background: rgba(181, 234, 215, 0.35);
+        color: #3f7a64;
+        font-weight: 600;
+        display: none;
+      }
+      .form__note.is-shown {
+        display: block;
+        animation: fadeIn 0.5s ease both;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .form-hint {
+        font-size: 0.8rem !important;
+        margin-top: 14px;
+      }
+
+      .footer {
+        background: #fff;
+        border-top: 1px solid rgba(216, 195, 229, 0.45);
+        padding: 54px 0 40px;
+        text-align: center;
+      }
+      .footer__phrase {
+        font-family: var(--font-heading);
+        font-style: italic;
+        font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+        color: var(--text);
+        margin-bottom: 18px;
+      }
+      .footer__paw {
+        color: var(--pink);
+        margin: 0 auto 18px;
+        width: 26px;
+        height: 26px;
+      }
+      .footer__meta {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .footer__meta a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* Sticky-кнопка звонка на мобильных */
+      .sticky-call {
+        display: none;
+      }
+
+      /* ============================================================
+           10. АДАПТИВНОСТЬ
+           ============================================================ */
+      @media (max-width: 900px) {
+        .philosophy__grid,
+        .contact__grid {
+          grid-template-columns: 1fr;
+        }
+        .paw-art {
+          min-height: 280px;
+          order: -1;
+        }
+        .nav__links {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding-bottom: 82px;
+        }
+        .hero {
+          padding: 150px 18px 90px;
+        }
+        .hero__bg::before,
+        .hero__bg::after {
+          background-position: center 32%;
+        }
+        .notice {
+          font-size: 0.8rem;
+          padding: 9px 14px;
+        }
+        .nav {
+          padding: 12px 0;
+        }
+        .brand__name {
+          font-size: 1.05rem;
+        }
+
+        .timeline {
+          grid-template-columns: 1fr;
+          gap: 34px;
+          padding-left: 16px;
+        }
+        .timeline::before {
+          top: 12px;
+          bottom: 12px;
+          left: 43px;
+          right: auto;
+          width: 2px;
+          height: auto;
+          background: linear-gradient(
+            var(--pink),
+            var(--lavender),
+            var(--mint)
+          );
+        }
+        .step {
+          display: grid;
+          grid-template-columns: 86px 1fr;
+          column-gap: 20px;
+          text-align: left;
+          align-items: start;
+        }
+        .step__icon {
+          grid-row: 1 / span 2;
+          margin: 0;
+        }
+        .step h3 {
+          align-self: end;
+          margin-bottom: 4px;
+        }
+        .step p {
+          padding: 0;
+        }
+
+        .sticky-call {
+          display: block;
+          position: fixed;
+          inset: auto 0 0 0;
+          z-index: 100;
+          padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+          background: rgba(253, 251, 247, 0.95);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          box-shadow: 0 -6px 24px rgba(74, 74, 74, 0.1);
+        }
+        .sticky-call .btn {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          width: min(1160px, 100% - 28px);
+        }
+        .nav__phone span {
+          display: none;
+        }
+        .nav__phone {
+          padding: 10px 12px;
+        }
+        .hero__content h1 {
+          font-size: 2rem;
+        }
+        .cards-grid,
+        .journal,
+        .products {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Уважение к настройкам доступности */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .js .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .icon-svg * {
+          stroke-dashoffset: 0 !important;
+        }
+        .hero__bg,
+        .hero__cloud {
+          transform: none !important;
+        }
+      }
+
+      /* ============================================================
+           11. ПРОТОТИП — ЭКРАНЫ, НАВИГАЦИЯ, СЛУЖЕБНЫЕ ЭЛЕМЕНТЫ
+           ============================================================ */
+      .screen {
+        display: none;
+      }
+      .screen.active {
+        display: block;
+      }
+
+      /* Точки входа в шапке лендинга */
+      .brand,
+      .nav__right {
+        flex: none;
+      }
+      .brand__name,
+      .nav__links {
+        white-space: nowrap;
+      }
+      .nav__right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .nav__auth {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .nav__auth[hidden] {
+        display: none;
+      }
+
+      .btn--sm {
+        min-height: 44px;
+        padding: 9px 20px;
+        font-size: 0.9rem;
+        border-radius: 24px;
+        white-space: nowrap;
+      }
+      .btn--ghost {
+        background: rgba(255, 255, 255, 0.55);
+        border-color: rgba(216, 195, 229, 0.8);
+        color: var(--text);
+      }
+      .btn--ghost:hover {
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+      .nav-cta__short {
+        display: none;
+      }
+
+      /* Главный призыв в hero */
+      .hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        margin-top: clamp(26px, 4vw, 38px);
+      }
+      .hero__actions .btn {
+        padding: 16px 36px;
+        font-size: 1.03rem;
+      }
+
+
+      body:not([data-screen="landing"]) .skip-link {
+        display: none;
+      }
+
+      /* Общий каркас внутренних экранов */
+      .proto {
+        position: relative;
+        min-height: 100vh;
+        padding: clamp(20px, 4vw, 38px) 20px clamp(48px, 7vw, 84px);
+        background:
+          radial-gradient(
+            circle at 10% 6%,
+            rgba(244, 194, 194, 0.22),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 92% 10%,
+            rgba(232, 244, 248, 0.8),
+            transparent 44%
+          ),
+          radial-gradient(
+            circle at 50% 103%,
+            rgba(181, 234, 215, 0.2),
+            transparent 46%
+          ),
+          var(--ivory);
+      }
+      .proto__bar {
+        width: min(1160px, 100%);
+        margin-inline: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .proto__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        color: var(--text);
+        font-family: var(--font-heading);
+        font-size: 1.08rem;
+        line-height: 1.1;
+        text-align: left;
+      }
+      .proto__brand small {
+        display: block;
+        font-family: var(--font-body);
+        font-size: 0.62rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .proto__actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .proto__user {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 24px;
+        background: rgba(181, 234, 215, 0.32);
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: #3f7a64;
+      }
+      .proto__user[hidden] {
+        display: none;
+      }
+
+      .proto__card {
+        width: min(980px, 100%);
+        margin: clamp(26px, 5vw, 52px) auto 0;
+        padding: clamp(26px, 5vw, 52px);
+        background: rgba(255, 255, 255, 0.84);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-radius: 32px;
+        box-shadow: var(--shadow);
+      }
+      .proto__title {
+        font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+        margin-bottom: 12px;
+      }
+      .proto__lead {
+        font-size: 1rem;
+        max-width: 640px;
+      }
+      .proto__empty {
+        margin-top: clamp(24px, 4vw, 36px);
+        min-height: 250px;
+        padding: 32px 24px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        border-radius: 24px;
+        border: 1.5px dashed rgba(216, 195, 229, 0.8);
+        background: linear-gradient(
+          155deg,
+          rgba(232, 244, 248, 0.5),
+          rgba(253, 251, 247, 0.65)
+        );
+      }
+      .proto__empty-icon {
+        width: 54px;
+        height: 54px;
+        margin: 0 auto 16px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        background: rgba(216, 195, 229, 0.28);
+        color: #8f7aa5;
+      }
+      .proto__empty-icon svg {
+        width: 28px;
+        height: 28px;
+      }
+      .proto__empty strong {
+        display: block;
+        font-family: var(--font-heading);
+        font-weight: 500;
+        font-size: 1.2rem;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .proto__empty > div > span {
+        display: block;
+        font-size: 0.93rem;
+        color: var(--muted);
+        max-width: 420px;
+      }
+      .proto__demo {
+        margin-top: 26px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .proto__demo p {
+        font-size: 0.84rem;
+        max-width: 460px;
+      }
+      .proto__flow {
+        margin-top: 28px;
+        padding-top: 24px;
+        border-top: 1px dashed rgba(216, 195, 229, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .proto__flow > span {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      /* Служебная панель внизу страницы */
+      .proto-tools {
+        padding: 22px 20px 28px;
+        text-align: center;
+        background: rgba(232, 244, 248, 0.45);
+        border-top: 1px dashed rgba(216, 195, 229, 0.75);
+      }
+      .proto-tools .btn {
+        min-height: 44px;
+        padding: 9px 22px;
+        font-size: 0.88rem;
+      }
+      .proto-tools__note {
+        margin-top: 8px;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      @media (max-width: 1100px) {
+        .nav__phone {
+          display: none;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .btn--sm {
+          padding: 9px 16px;
+          font-size: 0.86rem;
+        }
+        .proto__bar {
+          gap: 12px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .brand {
+          gap: 8px;
+        }
+        .brand__mark {
+          width: 36px;
+          height: 36px;
+          border-radius: 12px;
+        }
+        .brand__name {
+          font-size: 0.95rem;
+        }
+        .brand__name small {
+          display: none;
+        }
+        .nav__auth {
+          gap: 6px;
+        }
+        .nav__auth .btn--sm {
+          padding: 9px 13px;
+          font-size: 0.84rem;
+        }
+        .nav-cta__full {
+          display: none;
+        }
+        .nav-cta__short {
+          display: inline;
+        }
+        .hero__actions .btn {
+          width: 100%;
+          padding: 15px 26px;
+        }
+        .proto__card {
+          border-radius: 24px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .nav {
+          gap: 10px;
+        }
+        .brand {
+          gap: 6px;
+        }
+        .brand__mark {
+          width: 32px;
+          height: 32px;
+          border-radius: 11px;
+        }
+        .brand__mark svg {
+          width: 20px;
+          height: 20px;
+        }
+        .brand__name {
+          font-size: 0.9rem;
+        }
+        .nav__auth {
+          gap: 4px;
+        }
+        .nav__auth .btn--sm {
+          min-height: 40px;
+          padding: 8px 10px;
+          font-size: 0.8rem;
+        }
+        .hero__actions .btn {
+          padding: 14px 20px;
+          font-size: 0.98rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <!-- ===================== ЭКРАН: ЛЕНДИНГ ===================== -->
+    <section
+      class="screen screen--landing active"
+      id="screen-landing"
+      data-screen="landing"
+      aria-hidden="false"
+    >
+    <!-- ===================== БЛОК 1: HERO ===================== -->
+    <header class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__cloud hero__cloud--1" aria-hidden="true"></div>
+      <div class="hero__cloud hero__cloud--2" aria-hidden="true"></div>
+      <div class="hero__cloud hero__cloud--3" aria-hidden="true"></div>
+
+      <div class="hero__top">
+        <div class="notice">
+          <span>Приносим искренние соболезнования, если вы читаете это.</span>
+        </div>
+        <nav class="nav" aria-label="Основная навигация">
+          <a class="brand" href="#top">
+            <span class="brand__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 18a10 10 0 0 1 20 0" />
+                <path d="M5.5 18a6.5 6.5 0 0 1 13 0" />
+                <path d="M9 18a3 3 0 0 1 6 0" />
+                <circle
+                  cx="12"
+                  cy="7"
+                  r="1.4"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </span>
+            <span class="brand__name"
+              >Радужный мост<small>забота рядом</small></span
+            >
+          </a>
+          <div class="nav__links">
+            <a href="#philosophy">О нас</a>
+            <a href="#services">Услуги</a>
+            <a href="#process">Как мы работаем</a>
+            <a href="#blog">Блог</a>
+            <a href="#memorial">Память</a>
+          </div>
+          <div class="nav__right">
+          <a class="nav__phone" href="tel:+70000000000" aria-label="Позвонить">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"
+              />
+            </svg>
+            <span>Позвонить</span>
+          </a>
+
+            <div class="nav__auth" id="nav-guest">
+              <button class="btn btn--ghost btn--sm" type="button" data-go="login">
+                Войти
+              </button>
+              <button
+                class="btn btn--primary btn--sm"
+                type="button"
+                data-go="catalog"
+                aria-label="Выбрать услуги"
+              >
+                <span class="nav-cta__full">Выбрать услуги</span>
+                <span class="nav-cta__short">Услуги</span>
+              </button>
+            </div>
+
+            <div class="nav__auth" id="nav-user" hidden>
+              <button
+                class="btn btn--primary btn--sm"
+                type="button"
+                data-go="cabinet"
+                aria-label="Личный кабинет"
+              >
+                <span class="nav-cta__full">Личный кабинет</span>
+                <span class="nav-cta__short">Кабинет</span>
+              </button>
+              <button class="btn btn--ghost btn--sm" type="button" data-action="logout">
+                Выйти
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="hero__content reveal">
+        <h1>Помогаем проводить <em>с любовью</em> и достоинством</h1>
+
+        <div class="hero__actions">
+          <button class="btn btn--primary" type="button" data-go="catalog">
+            Выбрать услуги
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ===================== БЛОК 2: ФИЛОСОФИЯ ===================== -->
+      <section class="section philosophy" id="philosophy">
+        <div class="container philosophy__grid">
+          <div class="philosophy__text reveal">
+            <span class="eyebrow">Наша философия</span>
+            <h2>Питомец — это член семьи.</h2>
+            <p>
+              Мы знаем, как велика эта потеря. Поэтому берем на себя
+              <strong>все организационные вопросы</strong>: звонки,
+              транспортировку, документы и подготовку. Вам остаётся только быть
+              рядом и попрощаться.
+            </p>
+            <p>
+              Наша задача — не «оказать услугу», а создать пространство, где
+              горе встречают с теплом, а память — с благоговением. Никакой
+              спешки, никаких формальностей без объяснения. Только забота,
+              которая слышна даже в голосе по телефону.
+            </p>
+            <div class="signature">С любовью, команда «Радужного моста»</div>
+          </div>
+          <div class="paw-art reveal" aria-hidden="true" style="--delay: 0.15s">
+            <svg viewBox="0 0 120 120" fill="currentColor" opacity=".72">
+              <ellipse cx="60" cy="78" rx="24" ry="19" />
+              <ellipse
+                cx="33"
+                cy="53"
+                rx="9"
+                ry="12"
+                transform="rotate(-20 33 53)"
+              />
+              <ellipse
+                cx="51"
+                cy="38"
+                rx="9"
+                ry="12"
+                transform="rotate(-8 51 38)"
+              />
+              <ellipse
+                cx="71"
+                cy="38"
+                rx="9"
+                ry="12"
+                transform="rotate(8 71 38)"
+              />
+              <ellipse
+                cx="89"
+                cy="53"
+                rx="9"
+                ry="12"
+                transform="rotate(20 89 53)"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== БЛОК 3: УСЛУГИ ===================== -->
+      <section class="section services" id="services">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">Что мы делаем</span>
+            <h2>Услуги с заботой о каждом</h2>
+            <p>
+              Выберите то, что подходит именно вам. Мы поможем определиться в
+              разговоре — без давления и спешки.
+            </p>
+          </div>
+
+          <div class="cards-grid">
+            <!-- 1. Индивидуальная кремация -->
+            <article class="service-card reveal">
+              <div class="service-card__icon">
+                <svg
+                  class="icon-svg"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    pathLength="1"
+                    d="M18 30h28l-2.5 21c-.3 3-3.4 5-11.5 5S20.8 54 20.5 51L18 30Z"
+                  />
+                  <path pathLength="1" d="M16 28h32" />
+                  <path pathLength="1" d="M32 28V16" />
+                  <circle pathLength="1" cx="32" cy="13" r="3" />
+                  <path
+                    pathLength="1"
+                    d="M32 13c-2.5-4-6-3.5-7-1 1.5 2.5 4 3.5 7 1Zm0 0c2.5-4 6-3.5 7-1-1.5 2.5-4 3.5-7 1Z"
+                  />
+                  <path pathLength="1" d="M26 39h12" />
+                </svg>
+              </div>
+              <h3>Индивидуальная кремация</h3>
+              <p>
+                Прах именно вашего питомца вернём в красивой урне с
+                сертификатом. Никаких сомнений — только уверенность.
+              </p>
+            </article>
+
+            <!-- 2. Общая кремация -->
+            <article class="service-card reveal" style="--delay: 0.08s">
+              <div class="service-card__icon">
+                <svg
+                  class="icon-svg"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    pathLength="1"
+                    d="M19 47h27a9 9 0 0 0 0-18 12 12 0 0 0-23-3 10.5 10.5 0 0 0-4 21Z"
+                  />
+                  <path pathLength="1" d="M24 38h14" />
+                  <path pathLength="1" d="M27 43h8" />
+                </svg>
+              </div>
+              <h3>Общая кремация</h3>
+              <p>
+                Экономичный вариант для тех, кто не планирует забирать прах.
+                Проходит с соблюдением всех норм этики и уважения.
+              </p>
+            </article>
+
+            <!-- 3. Видеозапись -->
+            <article class="service-card reveal" style="--delay: 0.16s">
+              <div class="service-card__icon">
+                <svg
+                  class="icon-svg"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect pathLength="1" x="8" y="17" width="34" height="30" rx="4" />
+                  <path pathLength="1" d="m42 27 14-8v26l-14-8" />
+                  <path pathLength="1" d="m22 27 10 5-10 5v-10Z" />
+                </svg>
+              </div>
+              <h3>Видеозапись</h3>
+              <p>
+                Сохраним церемонию прощания на видео, чтобы вы могли вернуться
+                к важным моментам и разделить память с близкими.
+              </p>
+            </article>
+
+            <!-- 4. Транспортировка -->
+            <article class="service-card reveal">
+              <div class="service-card__icon">
+                <svg
+                  class="icon-svg"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    pathLength="1"
+                    d="M9 41h46v-9l-7-2-6-9H22l-6 9-7 2v9Z"
+                  />
+                  <path pathLength="1" d="M23 22h12l4 9H19l4-9Z" />
+                  <circle pathLength="1" cx="20" cy="42" r="4" />
+                  <circle pathLength="1" cx="44" cy="42" r="4" />
+                  <path pathLength="1" d="M14 34h2M48 34h2" />
+                </svg>
+              </div>
+              <h3>Транспортировка</h3>
+              <p>
+                Бережно заберём питомца из дома или клиники — на специальном
+                транспорте, с соблюдением тишины и покоя.
+              </p>
+            </article>
+
+            <!-- 5. Прямая трансляция -->
+            <article class="service-card reveal" style="--delay: 0.08s">
+              <div class="service-card__icon">
+                <svg
+                  class="icon-svg"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect pathLength="1" x="10" y="18" width="44" height="29" rx="4" />
+                  <path pathLength="1" d="M24 56h16M32 47v9" />
+                  <path pathLength="1" d="m28 27 11 5-11 6V27Z" />
+                  <path pathLength="1" d="M15 12c-4 4-4 8 0 12M49 12c4 4 4 8 0 12" />
+                </svg>
+              </div>
+              <h3>Прямая трансляция</h3>
+              <p>
+                Подключим близких, которые не могут присутствовать лично, к
+                церемонии прощания в прямом эфире.
+              </p>
+            </article>
+
+            <!-- 6. Психологическая помощь -->
+            <article class="service-card reveal" style="--delay: 0.16s">
+              <div class="service-card__icon">
+                <svg
+                  class="icon-svg"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    pathLength="1"
+                    d="M32 37 21 26a7 7 0 0 1 11-8 7 7 0 0 1 11 8L32 37Z"
+                  />
+                  <path
+                    pathLength="1"
+                    d="M9 39c4-2 9-1 13 3l10 8 10-8c4-4 9-5 13-3"
+                  />
+                  <path
+                    pathLength="1"
+                    d="M9 39c-1 5 1 10 5 13M55 39c1 5-1 10-5 13"
+                  />
+                </svg>
+              </div>
+              <h3>Психологическая помощь</h3>
+              <p>
+                Консультации специалистов по утрате (pet loss). Поможем прожить
+                боль и бережно сохранить светлую память о друге.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== БЛОК 4: ПРОЦЕСС ===================== -->
+      <section class="section process" id="process">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">Как мы работаем</span>
+            <h2>Четыре шага — и вы не одни</h2>
+            <p>
+              Мы всё объясняем простым языком и остаёмся на связи на каждом
+              этапе.
+            </p>
+          </div>
+
+          <div class="timeline">
+            <div class="step reveal">
+              <div class="step__icon">
+                <svg
+                  class="icon-svg"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    pathLength="1"
+                    d="M14 6c-2 0-3 1.5-3 3.5S12 14 14 14c9 0 20 11 20 20 0 2 1.5 3 4.5 3S42 35 42 33C42 18 29 6 14 6Z"
+                  />
+                  <path
+                    pathLength="1"
+                    d="M13 12c-3 3-4 7-4 11 0 12 9 21 21 21 4 0 8-1 11-4"
+                  />
+                </svg>
+                <span class="step__num">1</span>
+              </div>
+              <h3>Вы звоните нам</h3>
+              <p>
+                На связи живой человек, который выслушает и сразу возьмёт
+                ситуацию в руки.
+              </p>
+            </div>
+
+            <div class="step reveal" style="--delay: 0.12s">
+              <div class="step__icon">
+                <svg
+                  class="icon-svg"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    pathLength="1"
+                    d="M7 32h34v-7l-5-2-4-7H16l-4 7-5 2v7Z"
+                  />
+                  <path pathLength="1" d="M16 16h10l3 7H13l3-7Z" />
+                  <circle pathLength="1" cx="15" cy="33" r="3" />
+                  <circle pathLength="1" cx="33" cy="33" r="3" />
+                </svg>
+                <span class="step__num">2</span>
+              </div>
+              <h3>Обсуждаем и забираем</h3>
+              <p>
+                Согласовываем условия и бережно забираем питомца из дома или
+                клиники — без спешки и лишних вопросов.
+              </p>
+            </div>
+
+            <div class="step reveal" style="--delay: 0.24s">
+              <div class="step__icon">
+                <svg
+                  class="icon-svg"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    pathLength="1"
+                    d="M24 40c-6-6-4-14 0-19 4 5 6 13 0 19Z"
+                  />
+                  <path pathLength="1" d="M24 21v-4" />
+                  <path pathLength="1" d="M10 38h28v4H10z" />
+                  <path pathLength="1" d="M8 12h2M38 9h2M31 15h2M14 18h-2" />
+                </svg>
+                <span class="step__num">3</span>
+              </div>
+              <h3>Проводим процедуру</h3>
+              <p>
+                Кремация проходит в соответствии с выбранными условиями и всеми
+                нормами.
+              </p>
+            </div>
+
+            <div class="step reveal" style="--delay: 0.36s">
+              <div class="step__icon">
+                <svg
+                  class="icon-svg"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    pathLength="1"
+                    d="M14 26h20l-2 15c-.2 2-2.5 3-8 3s-7.8-1-8-3l-2-15Z"
+                  />
+                  <path pathLength="1" d="M12 24h24" />
+                  <path pathLength="1" d="M24 24V14" />
+                  <circle pathLength="1" cx="24" cy="11" r="2.5" />
+                </svg>
+                <span class="step__num">4</span>
+              </div>
+              <h3>Возвращаем память</h3>
+              <p>
+                Передаём урну, отпечаток лапки и шерсть. Всё аккуратно
+                упаковано.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== БЛОК 5: БЛОГ ===================== -->
+      <section class="section blog" id="blog">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">Блог и память</span>
+            <h2>Память, которая живёт в сердце</h2>
+            <p>
+              Уютный журнал о поддержке, памяти и любви, которая не
+              заканчивается.
+            </p>
+          </div>
+
+          <div class="journal">
+            <article class="post reveal">
+              <div class="post__cover" aria-hidden="true">
+                <svg
+                  viewBox="0 0 96 96"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M48 74 28 54a12 12 0 0 1 20-14 12 12 0 0 1 20 14L48 74Z"
+                  />
+                  <path d="M48 26v-8M20 34l-6-5M76 34l6-5" />
+                </svg>
+              </div>
+              <div class="post__body">
+                <span class="tag">Поддержка</span>
+                <h3>Как справиться с потерей: советы психолога</h3>
+                <p>
+                  Мягкие, понятные шаги, которые помогают прожить горе и бережно
+                  вернуться к жизни.
+                </p>
+                <a
+                  class="read-more"
+                  href="#"
+                  aria-label="Читать далее: Как справиться с потерей: советы психолога"
+                  >Читать далее
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14m-6-6 6 6-6 6" /></svg
+                ></a>
+              </div>
+            </article>
+
+            <article class="post reveal" style="--delay: 0.08s">
+              <div class="post__cover" aria-hidden="true">
+                <svg
+                  viewBox="0 0 96 96"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="22" y="20" width="52" height="56" rx="8" />
+                  <circle cx="48" cy="42" r="7" />
+                  <path d="M32 66c3-8 8-12 16-12s13 4 16 12" />
+                </svg>
+              </div>
+              <div class="post__body">
+                <span class="tag">Память</span>
+                <h3>Идеи для мемориала: как сохранить память о друге</h3>
+                <p>
+                  От фотоальбома до дерева в саду — как увековечить светлые
+                  моменты так, как подходит вам.
+                </p>
+                <a
+                  class="read-more"
+                  href="#"
+                  aria-label="Читать далее: Идеи для мемориала: как сохранить память о друге"
+                  >Читать далее
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14m-6-6 6 6-6 6" /></svg
+                ></a>
+              </div>
+            </article>
+
+            <article class="post reveal" style="--delay: 0.16s">
+              <div class="post__cover" aria-hidden="true">
+                <svg
+                  viewBox="0 0 96 96"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M14 66a34 34 0 0 1 68 0" />
+                  <path d="M27 66a21 21 0 0 1 42 0" />
+                  <path d="M40 66a8 8 0 0 1 16 0" />
+                  <circle cx="48" cy="26" r="4" />
+                </svg>
+              </div>
+              <div class="post__body">
+                <span class="tag">Истории</span>
+                <h3>Истории с Радужного моста</h3>
+                <p>
+                  Реальные истории наших клиентов — написанные с теплотой и
+                  любовью, которые остаются.
+                </p>
+                <a
+                  class="read-more"
+                  href="#"
+                  aria-label="Читать далее: Истории с Радужного моста"
+                  >Читать далее
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14m-6-6 6 6-6 6" /></svg
+                ></a>
+              </div>
+            </article>
+
+            <article class="post reveal" style="--delay: 0.24s">
+              <div class="post__cover" aria-hidden="true">
+                <svg
+                  viewBox="0 0 96 96"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M48 78V44" />
+                  <path d="M48 58c-9-4-12-12-10-20 9 1 15 7 16 16" />
+                  <path d="M48 52c8-6 11-14 8-22-8 2-13 9-12 17" />
+                  <path d="M32 78h32" />
+                </svg>
+              </div>
+              <div class="post__body">
+                <span class="tag">Полезно знать</span>
+                <h3>Почему кремация — гуманный выбор</h3>
+                <p>
+                  Честный разговор о выборе, достоинстве и заботе о том, что
+                  остаётся после ухода друга.
+                </p>
+                <a
+                  class="read-more"
+                  href="#"
+                  aria-label="Читать далее: Почему кремация — гуманный выбор"
+                  >Читать далее
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14m-6-6 6 6-6 6" /></svg
+                ></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== БЛОК 6: МЕМОРИАЛЬНЫЕ ТОВАРЫ ===================== -->
+      <section class="section memorial" id="memorial">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">Память рядом</span>
+            <h2>Мемориальные товары</h2>
+            <p>Ручная работа, чтобы память о друге всегда была рядом с вами.</p>
+          </div>
+
+          <div class="products">
+            <article class="product reveal">
+              <div class="product__visual" aria-hidden="true">
+                <svg
+                  viewBox="0 0 130 130"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M38 60h54l-5 40c-.6 6-7 10-22 10s-21.4-4-22-10l-5-40Z"
+                  />
+                  <path d="M34 56h62" />
+                  <path d="M65 56V34" />
+                  <circle cx="65" cy="29" r="6" />
+                  <path
+                    d="M65 29c-5-8-12-7-14-2 3 5 8 7 14 2Zm0 0c5-8 12-7 14-2-3 5-8 7-14 2Z"
+                  />
+                  <path d="M52 78h26" />
+                </svg>
+              </div>
+              <div class="product__body">
+                <h3>Урны ручной работы</h3>
+                <p>
+                  Керамика и дерево, спокойные цвета и индивидуально подобранная
+                  форма. Каждая — неповторима.
+                </p>
+              </div>
+            </article>
+
+            <article class="product reveal" style="--delay: 0.08s">
+              <div class="product__visual" aria-hidden="true">
+                <svg
+                  viewBox="0 0 130 130"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="65" cy="65" r="42" />
+                  <circle
+                    cx="65"
+                    cy="65"
+                    r="35"
+                    stroke-dasharray="2 6"
+                    opacity=".5"
+                  />
+                  <ellipse cx="65" cy="76" rx="13" ry="10" />
+                  <ellipse
+                    cx="49"
+                    cy="60"
+                    rx="5"
+                    ry="6.5"
+                    transform="rotate(-18 49 60)"
+                  />
+                  <ellipse
+                    cx="60"
+                    cy="51"
+                    rx="5"
+                    ry="6.5"
+                    transform="rotate(-6 60 51)"
+                  />
+                  <ellipse
+                    cx="71"
+                    cy="51"
+                    rx="5"
+                    ry="6.5"
+                    transform="rotate(6 71 51)"
+                  />
+                  <ellipse
+                    cx="81"
+                    cy="60"
+                    rx="5"
+                    ry="6.5"
+                    transform="rotate(18 81 60)"
+                  />
+                </svg>
+              </div>
+              <div class="product__body">
+                <h3>Отпечатки лапок</h3>
+                <p>
+                  В глине или на тонкой бумаге. Маленький след, который остаётся
+                  с вами навсегда.
+                </p>
+              </div>
+            </article>
+
+            <article class="product reveal" style="--delay: 0.16s">
+              <div class="product__visual" aria-hidden="true">
+                <svg
+                  viewBox="0 0 130 130"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="65" cy="38" r="7" />
+                  <path d="M65 45v8" />
+                  <path d="M52 62a13 13 0 0 1 26 0v35a13 13 0 0 1-26 0V62Z" />
+                  <path d="M58 66h14" />
+                  <path d="M58 88h14" />
+                  <path d="M61 45h8" />
+                </svg>
+              </div>
+              <div class="product__body">
+                <h3>Кулоны для праха</h3>
+                <p>
+                  Небольшое украшение, в котором частичка любимца всегда
+                  остаётся рядом с сердцем.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== БЛОК 7: КОНТАКТЫ ===================== -->
+      <section class="section contact" id="contacts">
+        <div class="container contact__grid">
+          <div class="contact__info reveal">
+            <span class="eyebrow">Мы на связи</span>
+            <h2>Позвоните нам прямо сейчас</h2>
+            <p>
+              Не оставайтесь один на один с бедой. Один звонок — и мы берём все
+              заботы на себя.
+            </p>
+
+            <a class="phone-big" href="tel:+70000000000">+7 (000) 000-00-00</a>
+
+            <div class="messengers">
+              <!-- ЗАМЕНИТЕ ссылки на свои аккаунты -->
+              <a
+                class="messenger messenger--tg"
+                href="https://t.me/your_account"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m21 3-9 18-2.5-7.5L2 11l19-8Z" />
+                  <path d="m9.5 13.5 11-10.5-7.5 11" />
+                </svg>
+                Telegram
+              </a>
+              <a
+                class="messenger messenger--wa"
+                href="https://wa.me/70000000000"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"
+                  />
+                  <path
+                    d="M9 9c0 3 2.5 5.5 5.5 5.5l1.5-2-2-1-1 1a5 5 0 0 1-2.5-2.5l1-1-1-2-2 1Z"
+                  />
+                </svg>
+                WhatsApp
+              </a>
+            </div>
+
+            <div class="socials">
+              <span>Мы в соцсетях:</span>
+              <a class="social" href="#" aria-label="ВКонтакте">VK</a>
+              <a class="social" href="#" aria-label="Одноклассники">ОК</a>
+              <a class="social" href="#" aria-label="Telegram">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m21 3-9 18-2.5-7.5L2 11l19-8Z" />
+                  <path d="m9.5 13.5 11-10.5-7.5 11" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <form
+            class="form-card reveal"
+            id="callback-form"
+            style="--delay: 0.12s"
+          >
+            <h3>Или оставьте заявку</h3>
+            <p>
+              Мы перезвоним в течение нескольких минут. Никаких сложных форм и
+              капч.
+            </p>
+
+            <div class="field">
+              <label for="f-name">Ваше имя</label>
+              <input
+                type="text"
+                id="f-name"
+                name="name"
+                placeholder="Как к вам обращаться"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="f-phone">Телефон</label>
+              <input
+                type="tel"
+                id="f-phone"
+                name="phone"
+                placeholder="+7 (000) 000-00-00"
+                inputmode="tel"
+                autocomplete="tel"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="f-comment">Комментарий</label>
+              <textarea
+                id="f-comment"
+                name="comment"
+                placeholder="Что случилось и чем мы можем помочь"
+              ></textarea>
+            </div>
+
+            <button class="btn btn--primary" type="submit">
+              Позвоните мне
+            </button>
+            <p
+              class="form__note"
+              id="form-note"
+              role="status"
+              aria-live="polite"
+            >
+              Спасибо. Мы свяжемся с вами как можно скорее.
+            </p>
+            <p class="form-hint">
+              Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== ПОДВАЛ ===================== -->
+    <footer class="footer">
+      <div class="container">
+        <svg
+          class="footer__paw"
+          viewBox="0 0 120 120"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <ellipse cx="60" cy="78" rx="24" ry="19" />
+          <ellipse
+            cx="33"
+            cy="53"
+            rx="9"
+            ry="12"
+            transform="rotate(-20 33 53)"
+          />
+          <ellipse
+            cx="51"
+            cy="38"
+            rx="9"
+            ry="12"
+            transform="rotate(-8 51 38)"
+          />
+          <ellipse cx="71" cy="38" rx="9" ry="12" transform="rotate(8 71 38)" />
+          <ellipse
+            cx="89"
+            cy="53"
+            rx="9"
+            ry="12"
+            transform="rotate(20 89 53)"
+          />
+        </svg>
+        <p class="footer__phrase">
+          «Мы всегда рядом, когда это особенно нужно»
+        </p>
+        <p class="footer__meta">
+          © 2026 Радужный мост ·
+          <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Sticky-кнопка для мобильных -->
+    <div class="sticky-call">
+      <a class="btn btn--primary" href="tel:+70000000000">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"
+          />
+        </svg>
+        Вызвать специалиста 24/7
+      </a>
+    </div>
+    </section>
+    <!-- ===================== /ЭКРАН: ЛЕНДИНГ ===================== -->
+
+    <!-- ===================== ЭКРАН: ВХОД ===================== -->
+    <section
+      class="screen"
+      id="screen-login"
+      data-screen="login"
+      aria-hidden="true"
+    >
+      <div class="proto">
+        <div class="proto__bar">
+          <button class="proto__brand" type="button" data-go="landing">
+            <span class="brand__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 18a10 10 0 0 1 20 0" />
+                <path d="M5.5 18a6.5 6.5 0 0 1 13 0" />
+                <path d="M9 18a3 3 0 0 1 6 0" />
+                <circle
+                  cx="12"
+                  cy="7"
+                  r="1.4"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </span>
+            <span>Радужный мост<small>прототип сервиса</small></span>
+          </button>
+
+          <div class="proto__actions">
+            <span class="proto__user" data-proto-user hidden></span>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="landing"
+            >
+              На главную
+            </button>
+          </div>
+        </div>
+
+        <div class="proto__card">
+          <span class="eyebrow">Прототип · Шаг 1</span>
+          <h1 class="proto__title">Вход</h1>
+          <p class="proto__lead">
+            Здесь появится спокойный и понятный вход по телефону или e-mail.
+          </p>
+
+          <div class="proto__empty">
+            <div>
+              <span class="proto__empty-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="4" />
+                  <path d="M3 9h18M8 4v5" />
+                </svg>
+              </span>
+              <strong>Экран «Вход» в разработке</strong>
+              <span
+                >Контейнер готов. Наполним его формой на следующем
+                шаге.</span
+              >
+            </div>
+          </div>
+
+          <div class="proto__demo">
+            <button
+              class="btn btn--secondary btn--sm"
+              type="button"
+              data-action="demo-login"
+            >
+              Демо-вход
+            </button>
+            <p>
+              Служебная кнопка прототипа: проверяет, как шапка лендинга
+              меняется после входа.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ЭКРАН: КАТАЛОГ ===================== -->
+    <section
+      class="screen"
+      id="screen-catalog"
+      data-screen="catalog"
+      aria-hidden="true"
+    >
+      <div class="proto">
+        <div class="proto__bar">
+          <button class="proto__brand" type="button" data-go="landing">
+            <span class="brand__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 18a10 10 0 0 1 20 0" />
+                <path d="M5.5 18a6.5 6.5 0 0 1 13 0" />
+                <path d="M9 18a3 3 0 0 1 6 0" />
+                <circle
+                  cx="12"
+                  cy="7"
+                  r="1.4"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </span>
+            <span>Радужный мост<small>прототип сервиса</small></span>
+          </button>
+
+          <div class="proto__actions">
+            <span class="proto__user" data-proto-user hidden></span>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="landing"
+            >
+              На главную
+            </button>
+          </div>
+        </div>
+
+        <div class="proto__card">
+          <span class="eyebrow">Прототип · Шаг 2</span>
+          <h1 class="proto__title">Каталог услуг</h1>
+          <p class="proto__lead">
+            Карточки услуг, фильтры и подсказки — всё, что поможет выбрать
+            формат прощания без спешки.
+          </p>
+
+          <div class="proto__empty">
+            <div>
+              <span class="proto__empty-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="4" />
+                  <path d="M3 9h18M8 4v5" />
+                </svg>
+              </span>
+              <strong>Экран «Каталог услуг» в разработке</strong>
+              <span
+                >Контейнер готов. Наполним его содержимым на следующем
+                шаге.</span
+              >
+            </div>
+          </div>
+
+          <div class="proto__flow">
+            <span>Сценарий прототипа · экран 2 из 10</span>
+            <button
+              class="btn btn--secondary btn--sm"
+              type="button"
+              data-go="datetime"
+            >
+              Далее: дата и время
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ЭКРАН: ДАТА И ВРЕМЯ ===================== -->
+    <section
+      class="screen"
+      id="screen-datetime"
+      data-screen="datetime"
+      aria-hidden="true"
+    >
+      <div class="proto">
+        <div class="proto__bar">
+          <button class="proto__brand" type="button" data-go="landing">
+            <span class="brand__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 18a10 10 0 0 1 20 0" />
+                <path d="M5.5 18a6.5 6.5 0 0 1 13 0" />
+                <path d="M9 18a3 3 0 0 1 6 0" />
+                <circle
+                  cx="12"
+                  cy="7"
+                  r="1.4"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </span>
+            <span>Радужный мост<small>прототип сервиса</small></span>
+          </button>
+
+          <div class="proto__actions">
+            <span class="proto__user" data-proto-user hidden></span>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="catalog"
+            >
+              Назад
+            </button>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="landing"
+            >
+              На главную
+            </button>
+          </div>
+        </div>
+
+        <div class="proto__card">
+          <span class="eyebrow">Прототип · Шаг 3</span>
+          <h1 class="proto__title">Дата и время</h1>
+          <p class="proto__lead">
+            Календарь свободных слотов, выбор даты и удобного интервала — без
+            звонков и ожидания.
+          </p>
+
+          <div class="proto__empty">
+            <div>
+              <span class="proto__empty-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="4" />
+                  <path d="M3 9h18M8 4v5" />
+                </svg>
+              </span>
+              <strong>Экран «Дата и время» в разработке</strong>
+              <span
+                >Контейнер готов. Наполним его календарём на следующем
+                шаге.</span
+              >
+            </div>
+          </div>
+
+          <div class="proto__flow">
+            <span>Сценарий прототипа · экран 3 из 10</span>
+            <button
+              class="btn btn--secondary btn--sm"
+              type="button"
+              data-go="pet"
+            >
+              Далее: питомец
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ЭКРАН: ПИТОМЕЦ ===================== -->
+    <section
+      class="screen"
+      id="screen-pet"
+      data-screen="pet"
+      aria-hidden="true"
+    >
+      <div class="proto">
+        <div class="proto__bar">
+          <button class="proto__brand" type="button" data-go="landing">
+            <span class="brand__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 18a10 10 0 0 1 20 0" />
+                <path d="M5.5 18a6.5 6.5 0 0 1 13 0" />
+                <path d="M9 18a3 3 0 0 1 6 0" />
+                <circle
+                  cx="12"
+                  cy="7"
+                  r="1.4"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </span>
+            <span>Радужный мост<small>прототип сервиса</small></span>
+          </button>
+
+          <div class="proto__actions">
+            <span class="proto__user" data-proto-user hidden></span>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="datetime"
+            >
+              Назад
+            </button>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="landing"
+            >
+              На главную
+            </button>
+          </div>
+        </div>
+
+        <div class="proto__card">
+          <span class="eyebrow">Прототип · Шаг 4</span>
+          <h1 class="proto__title">Питомец</h1>
+          <p class="proto__lead">
+            Тёплая анкета о питомце: имя, вид, вес и особые пожелания, которые
+            важно учесть.
+          </p>
+
+          <div class="proto__empty">
+            <div>
+              <span class="proto__empty-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="4" />
+                  <path d="M3 9h18M8 4v5" />
+                </svg>
+              </span>
+              <strong>Экран «Питомец» в разработке</strong>
+              <span
+                >Контейнер готов. Наполним его анкетой на следующем
+                шаге.</span
+              >
+            </div>
+          </div>
+
+          <div class="proto__flow">
+            <span>Сценарий прототипа · экран 4 из 10</span>
+            <button
+              class="btn btn--secondary btn--sm"
+              type="button"
+              data-go="contract"
+            >
+              Далее: договор
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ЭКРАН: ДОГОВОР ===================== -->
+    <section
+      class="screen"
+      id="screen-contract"
+      data-screen="contract"
+      aria-hidden="true"
+    >
+      <div class="proto">
+        <div class="proto__bar">
+          <button class="proto__brand" type="button" data-go="landing">
+            <span class="brand__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 18a10 10 0 0 1 20 0" />
+                <path d="M5.5 18a6.5 6.5 0 0 1 13 0" />
+                <path d="M9 18a3 3 0 0 1 6 0" />
+                <circle
+                  cx="12"
+                  cy="7"
+                  r="1.4"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </span>
+            <span>Радужный мост<small>прототип сервиса</small></span>
+          </button>
+
+          <div class="proto__actions">
+            <span class="proto__user" data-proto-user hidden></span>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="pet"
+            >
+              Назад
+            </button>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="landing"
+            >
+              На главную
+            </button>
+          </div>
+        </div>
+
+        <div class="proto__card">
+          <span class="eyebrow">Прототип · Шаг 5</span>
+          <h1 class="proto__title">Договор</h1>
+          <p class="proto__lead">
+            Условия оказания услуг, стоимость и прозрачные правила — простым
+            языком.
+          </p>
+
+          <div class="proto__empty">
+            <div>
+              <span class="proto__empty-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="4" />
+                  <path d="M3 9h18M8 4v5" />
+                </svg>
+              </span>
+              <strong>Экран «Договор» в разработке</strong>
+              <span
+                >Контейнер готов. Наполним его условиями на следующем
+                шаге.</span
+              >
+            </div>
+          </div>
+
+          <div class="proto__flow">
+            <span>Сценарий прототипа · экран 5 из 10</span>
+            <button
+              class="btn btn--secondary btn--sm"
+              type="button"
+              data-go="signature"
+            >
+              Далее: подпись
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ЭКРАН: ПОДПИСЬ ===================== -->
+    <section
+      class="screen"
+      id="screen-signature"
+      data-screen="signature"
+      aria-hidden="true"
+    >
+      <div class="proto">
+        <div class="proto__bar">
+          <button class="proto__brand" type="button" data-go="landing">
+            <span class="brand__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 18a10 10 0 0 1 20 0" />
+                <path d="M5.5 18a6.5 6.5 0 0 1 13 0" />
+                <path d="M9 18a3 3 0 0 1 6 0" />
+                <circle
+                  cx="12"
+                  cy="7"
+                  r="1.4"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </span>
+            <span>Радужный мост<small>прототип сервиса</small></span>
+          </button>
+
+          <div class="proto__actions">
+            <span class="proto__user" data-proto-user hidden></span>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="contract"
+            >
+              Назад
+            </button>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="landing"
+            >
+              На главную
+            </button>
+          </div>
+        </div>
+
+        <div class="proto__card">
+          <span class="eyebrow">Прототип · Шаг 6</span>
+          <h1 class="proto__title">Подпись</h1>
+          <p class="proto__lead">
+            Электронное подтверждение согласия — бережно, понятно и без
+            бумажной волокиты.
+          </p>
+
+          <div class="proto__empty">
+            <div>
+              <span class="proto__empty-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="4" />
+                  <path d="M3 9h18M8 4v5" />
+                </svg>
+              </span>
+              <strong>Экран «Подпись» в разработке</strong>
+              <span
+                >Контейнер готов. Наполним его подписанием на следующем
+                шаге.</span
+              >
+            </div>
+          </div>
+
+          <div class="proto__flow">
+            <span>Сценарий прототипа · экран 6 из 10</span>
+            <button
+              class="btn btn--secondary btn--sm"
+              type="button"
+              data-go="payment"
+            >
+              Далее: оплата
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ЭКРАН: ОПЛАТА ===================== -->
+    <section
+      class="screen"
+      id="screen-payment"
+      data-screen="payment"
+      aria-hidden="true"
+    >
+      <div class="proto">
+        <div class="proto__bar">
+          <button class="proto__brand" type="button" data-go="landing">
+            <span class="brand__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 18a10 10 0 0 1 20 0" />
+                <path d="M5.5 18a6.5 6.5 0 0 1 13 0" />
+                <path d="M9 18a3 3 0 0 1 6 0" />
+                <circle
+                  cx="12"
+                  cy="7"
+                  r="1.4"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </span>
+            <span>Радужный мост<small>прототип сервиса</small></span>
+          </button>
+
+          <div class="proto__actions">
+            <span class="proto__user" data-proto-user hidden></span>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="signature"
+            >
+              Назад
+            </button>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="landing"
+            >
+              На главную
+            </button>
+          </div>
+        </div>
+
+        <div class="proto__card">
+          <span class="eyebrow">Прототип · Шаг 7</span>
+          <h1 class="proto__title">Оплата</h1>
+          <p class="proto__lead">
+            Способы оплаты, реквизиты и безопасное подтверждение платежа в одном
+            экране.
+          </p>
+
+          <div class="proto__empty">
+            <div>
+              <span class="proto__empty-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="4" />
+                  <path d="M3 9h18M8 4v5" />
+                </svg>
+              </span>
+              <strong>Экран «Оплата» в разработке</strong>
+              <span
+                >Контейнер готов. Наполним его оплатой на следующем
+                шаге.</span
+              >
+            </div>
+          </div>
+
+          <div class="proto__flow">
+            <span>Сценарий прототипа · экран 7 из 10</span>
+            <button
+              class="btn btn--secondary btn--sm"
+              type="button"
+              data-go="confirmation"
+            >
+              Далее: подтверждение
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ЭКРАН: ПОДТВЕРЖДЕНИЕ ===================== -->
+    <section
+      class="screen"
+      id="screen-confirmation"
+      data-screen="confirmation"
+      aria-hidden="true"
+    >
+      <div class="proto">
+        <div class="proto__bar">
+          <button class="proto__brand" type="button" data-go="landing">
+            <span class="brand__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 18a10 10 0 0 1 20 0" />
+                <path d="M5.5 18a6.5 6.5 0 0 1 13 0" />
+                <path d="M9 18a3 3 0 0 1 6 0" />
+                <circle
+                  cx="12"
+                  cy="7"
+                  r="1.4"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </span>
+            <span>Радужный мост<small>прототип сервиса</small></span>
+          </button>
+
+          <div class="proto__actions">
+            <span class="proto__user" data-proto-user hidden></span>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="payment"
+            >
+              Назад
+            </button>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="landing"
+            >
+              На главную
+            </button>
+          </div>
+        </div>
+
+        <div class="proto__card">
+          <span class="eyebrow">Прототип · Шаг 8</span>
+          <h1 class="proto__title">Подтверждение</h1>
+          <p class="proto__lead">
+            Итоги заявки, контакты специалиста и ближайшие шаги — всё на одном
+            спокойном экране.
+          </p>
+
+          <div class="proto__empty">
+            <div>
+              <span class="proto__empty-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="4" />
+                  <path d="M3 9h18M8 4v5" />
+                </svg>
+              </span>
+              <strong>Экран «Подтверждение» в разработке</strong>
+              <span
+                >Контейнер готов. Наполним его итогами заявки на следующем
+                шаге.</span
+              >
+            </div>
+          </div>
+
+          <div class="proto__flow">
+            <span>Сценарий прототипа · экран 8 из 10</span>
+            <button
+              class="btn btn--secondary btn--sm"
+              type="button"
+              data-go="cabinet"
+            >
+              Далее: личный кабинет
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ЭКРАН: КАБИНЕТ ===================== -->
+    <section
+      class="screen"
+      id="screen-cabinet"
+      data-screen="cabinet"
+      aria-hidden="true"
+    >
+      <div class="proto">
+        <div class="proto__bar">
+          <button class="proto__brand" type="button" data-go="landing">
+            <span class="brand__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 18a10 10 0 0 1 20 0" />
+                <path d="M5.5 18a6.5 6.5 0 0 1 13 0" />
+                <path d="M9 18a3 3 0 0 1 6 0" />
+                <circle
+                  cx="12"
+                  cy="7"
+                  r="1.4"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </span>
+            <span>Радужный мост<small>прототип сервиса</small></span>
+          </button>
+
+          <div class="proto__actions">
+            <span class="proto__user" data-proto-user hidden></span>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="landing"
+            >
+              На главную
+            </button>
+          </div>
+        </div>
+
+        <div class="proto__card">
+          <span class="eyebrow">Прототип · Шаг 9</span>
+          <h1 class="proto__title">Личный кабинет</h1>
+          <p class="proto__lead">
+            Заявки, статусы, документы и история — в одном спокойном месте.
+          </p>
+
+          <div class="proto__empty">
+            <div>
+              <span class="proto__empty-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="4" />
+                  <path d="M3 9h18M8 4v5" />
+                </svg>
+              </span>
+              <strong>Экран «Личный кабинет» в разработке</strong>
+              <span
+                >Контейнер готов. Наполним его списком заявок на следующем
+                шаге.</span
+              >
+            </div>
+          </div>
+
+          <div class="proto__flow">
+            <span>Сценарий прототипа · экран 9 из 10</span>
+            <button
+              class="btn btn--secondary btn--sm"
+              type="button"
+              data-go="order"
+            >
+              Далее: карточка заказа
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ЭКРАН: КАРТОЧКА ЗАКАЗА ===================== -->
+    <section
+      class="screen"
+      id="screen-order"
+      data-screen="order"
+      aria-hidden="true"
+    >
+      <div class="proto">
+        <div class="proto__bar">
+          <button class="proto__brand" type="button" data-go="landing">
+            <span class="brand__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 18a10 10 0 0 1 20 0" />
+                <path d="M5.5 18a6.5 6.5 0 0 1 13 0" />
+                <path d="M9 18a3 3 0 0 1 6 0" />
+                <circle
+                  cx="12"
+                  cy="7"
+                  r="1.4"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </span>
+            <span>Радужный мост<small>прототип сервиса</small></span>
+          </button>
+
+          <div class="proto__actions">
+            <span class="proto__user" data-proto-user hidden></span>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="cabinet"
+            >
+              Назад
+            </button>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              data-go="landing"
+            >
+              На главную
+            </button>
+          </div>
+        </div>
+
+        <div class="proto__card">
+          <span class="eyebrow">Прототип · Шаг 10</span>
+          <h1 class="proto__title">Карточка заказа</h1>
+          <p class="proto__lead">
+            Детали заказа, этапы работы и все документы по заявке — под рукой.
+          </p>
+
+          <div class="proto__empty">
+            <div>
+              <span class="proto__empty-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="4" />
+                  <path d="M3 9h18M8 4v5" />
+                </svg>
+              </span>
+              <strong>Экран «Карточка заказа» в разработке</strong>
+              <span
+                >Контейнер готов. Наполним его деталями заказа на следующем
+                шаге.</span
+              >
+            </div>
+          </div>
+
+          <div class="proto__flow">
+            <span>Сценарий прототипа · экран 10 из 10</span>
+            <button
+              class="btn btn--secondary btn--sm"
+              type="button"
+              data-go="cabinet"
+            >
+              Вернуться в кабинет
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== СЛУЖЕБНАЯ ПАНЕЛЬ ===================== -->
+    <div class="proto-tools">
+      <button
+        class="btn btn--ghost"
+        id="reset-proto"
+        type="button"
+        data-action="reset"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 12a9 9 0 1 0 3-6.7" />
+          <path d="M3 4v6h6" />
+        </svg>
+        Сбросить прототип
+      </button>
+      <p class="proto-tools__note">
+        Служебная кнопка: очищает localStorage и возвращает на лендинг.
+      </p>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        document.documentElement.classList.add("js");
+
+        /* --- Появление блоков и рисование SVG-иконок --- */
+        var revealItems = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window) {
+          var observer = new IntersectionObserver(
+            function (entries, obs) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+          );
+          revealItems.forEach(function (el) {
+            observer.observe(el);
+          });
+        } else {
+          revealItems.forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+        }
+
+        /* --- Простая форма обратной связи (без бэкенда) --- */
+        var form = document.getElementById("callback-form");
+        var note = document.getElementById("form-note");
+        if (form && note) {
+          form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            /* Здесь можно добавить отправку данных на сервер или в CRM */
+            note.classList.add("is-shown");
+            form.reset();
+          });
+        }
+
+        /* ============================================================
+           ПРОТОТИП: состояние, экраны, localStorage
+           ============================================================ */
+        var STORAGE_KEY = "rainbowBridge.prototype.v1";
+
+        var SCREENS = {
+          landing: "Радужный мост — прототип сервиса",
+          login: "Вход — Радужный мост",
+          catalog: "Каталог услуг — Радужный мост",
+          datetime: "Дата и время — Радужный мост",
+          pet: "Питомец — Радужный мост",
+          contract: "Договор — Радужный мост",
+          signature: "Подпись — Радужный мост",
+          payment: "Оплата — Радужный мост",
+          confirmation: "Подтверждение — Радужный мост",
+          cabinet: "Личный кабинет — Радужный мост",
+          order: "Карточка заказа — Радужный мост",
+        };
+
+        function createDefaultState() {
+          return {
+            screen: "landing",
+            user: null,
+            order: {
+              services: [],
+              date: null,
+              time: null,
+              pet: null,
+              status: "draft",
+            },
+          };
+        }
+
+        function loadState() {
+          var base = createDefaultState();
+          try {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            if (!raw) return base;
+
+            var saved = JSON.parse(raw);
+            if (!saved || typeof saved !== "object") return base;
+
+            if (typeof saved.screen === "string" && SCREENS[saved.screen]) {
+              base.screen = saved.screen;
+            }
+            if (saved.user && typeof saved.user === "object") {
+              base.user = saved.user;
+            }
+            if (saved.order && typeof saved.order === "object") {
+              Object.keys(base.order).forEach(function (key) {
+                if (Object.prototype.hasOwnProperty.call(saved.order, key)) {
+                  base.order[key] = saved.order[key];
+                }
+              });
+            }
+          } catch (error) {
+            return createDefaultState();
+          }
+          return base;
+        }
+
+        var state = loadState();
+
+        function saveState() {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (error) {
+            /* Приватный режим — прототип продолжит работать без сохранения */
+          }
+        }
+
+        function render() {
+          document.querySelectorAll(".screen").forEach(function (section) {
+            var isActive = section.getAttribute("data-screen") === state.screen;
+            section.classList.toggle("active", isActive);
+            section.setAttribute("aria-hidden", isActive ? "false" : "true");
+          });
+
+          document.body.setAttribute("data-screen", state.screen);
+          document.title = SCREENS[state.screen] || SCREENS.landing;
+
+          var isLoggedIn = Boolean(state.user);
+          var guestNav = document.getElementById("nav-guest");
+          var userNav = document.getElementById("nav-user");
+          if (guestNav) guestNav.hidden = isLoggedIn;
+          if (userNav) userNav.hidden = !isLoggedIn;
+
+          document
+            .querySelectorAll("[data-proto-user]")
+            .forEach(function (element) {
+              if (isLoggedIn) {
+                element.textContent = state.user.name || "Личный кабинет";
+                element.hidden = false;
+              } else {
+                element.textContent = "";
+                element.hidden = true;
+              }
+            });
+        }
+
+        function goTo(screen) {
+          if (!SCREENS[screen]) screen = "landing";
+          state.screen = screen;
+          saveState();
+          render();
+          window.scrollTo(0, 0);
+        }
+
+        function demoLogin() {
+          state.user = {
+            name: "Анна",
+            email: "demo@rainbow-bridge.ru",
+            createdAt: new Date().toISOString(),
+          };
+          state.screen = "cabinet";
+          saveState();
+          render();
+          window.scrollTo(0, 0);
+        }
+
+        function logout() {
+          state.user = null;
+          state.screen = "landing";
+          saveState();
+          render();
+          window.scrollTo(0, 0);
+        }
+
+        function resetPrototype() {
+          try {
+            window.localStorage.removeItem(STORAGE_KEY);
+          } catch (error) {
+            /* Хранилище недоступно — просто возвращаемся на лендинг */
+          }
+
+          state = createDefaultState();
+          render();
+
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(
+              null,
+              "",
+              window.location.pathname + window.location.search,
+            );
+          }
+          window.scrollTo(0, 0);
+        }
+
+        document.addEventListener("click", function (event) {
+          var target = event.target;
+          if (!target || typeof target.closest !== "function") return;
+
+          var goTrigger = target.closest("[data-go]");
+          if (goTrigger) {
+            event.preventDefault();
+            goTo(goTrigger.getAttribute("data-go"));
+            return;
+          }
+
+          var actionTrigger = target.closest("[data-action]");
+          if (!actionTrigger) return;
+
+          event.preventDefault();
+          var action = actionTrigger.getAttribute("data-action");
+          if (action === "logout") logout();
+          if (action === "demo-login") demoLogin();
+          if (action === "reset") resetPrototype();
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>

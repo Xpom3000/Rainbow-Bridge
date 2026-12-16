@@ -1,0 +1,43 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "airfail": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "AIR Fail API",
+      "options": {
+        "baseURL": "https://api.air.fail/public/openai/",
+        "apiKey": "{env:sk-PZu7sYWivhhUxEiLb5icpHV9Jr81f}"
+      },
+      "models": {
+        "gpt-5": {
+          "name": "GPT-5 (via AIR)"
+        },
+        "gpt-4o": {
+          "name": "GPT-4o (via AIR)"
+        }
+      }
+    }
+  }
+}
+
+
+
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "air/MODEL_ID",
+  "providers": {
+    "air": {
+      "name": "AIR",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.air.fail/public/openai/",
+        "apiKey": "{env:sk-PZu7sYWivhhUxEiLb5icpHV9Jr81f}"
+      },
+      "models": {
+        "MODEL_ID": {
+          "name": "Модель AIR"
+        }
+      }
+    }
+  }
+}
